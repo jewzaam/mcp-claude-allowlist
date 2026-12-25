@@ -7,7 +7,7 @@ MCP server that exposes Claude Code's allowed permissions from `settings.json` f
 Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/jewzaam/mcp-claude-allowlist.git
 cd mcp-claude-allowlist
 make install
 claude mcp add --scope user allowlist -- mcp-claude-allowlist
