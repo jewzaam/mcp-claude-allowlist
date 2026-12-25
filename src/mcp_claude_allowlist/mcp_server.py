@@ -12,9 +12,9 @@ from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
 from mcp.types import TextContent, Tool
 
+from . import __version__
 from .settings import get_all_allowed, get_global_allowlist, get_local_allowlist
 
-logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 server = Server("mcp-claude-allowlist")
@@ -100,7 +100,7 @@ async def main() -> None:
             write_stream,
             InitializationOptions(
                 server_name="mcp-claude-allowlist",
-                server_version="0.1.0",
+                server_version=__version__,
                 capabilities=server.get_capabilities(
                     notification_options=type(
                         "NotificationOptions", (), {"tools_changed": False}
@@ -113,6 +113,7 @@ async def main() -> None:
 
 def main_sync() -> None:
     """Synchronous entry point for the MCP server."""
+    logging.basicConfig(level=logging.INFO)
     asyncio.run(main())
 
 
