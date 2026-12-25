@@ -2,11 +2,12 @@
 
 .PHONY: check install install-dev install-no-deps uninstall clean format lint typecheck test test-verbose coverage
 
+PY_SYS ?= python3
 VENV_DIR ?= .venv
 ifeq ($(OS),Windows_NT)
-    PYTHON := $(VENV_DIR)/Scripts/python.exe
+    PYTHON ?= $(VENV_DIR)/Scripts/python.exe
 else
-    PYTHON := $(VENV_DIR)/bin/python
+    PYTHON ?= $(VENV_DIR)/bin/python
 endif
 
 $(info venv: $(VENV_DIR))
@@ -16,7 +17,7 @@ check: format lint typecheck test coverage
 .DEFAULT_GOAL := check
 
 $(PYTHON):
-	python3 -m venv $(VENV_DIR)
+	$(PY_SYS) -m venv $(VENV_DIR)
 
 install:
 	uv tool install --force .

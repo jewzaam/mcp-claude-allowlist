@@ -19,3 +19,8 @@ htmlcov/
 .coverage.*
 coverage.xml
 *.cover
+.claude/settings.local.json
+.vscode/
+.idea/
+mutants/
+.mutmut-cache

@@ -74,12 +74,15 @@ select = [
     "UP",
     "Q",
     "RUF",
+    "C90",
 ]
 ignore = [
     "E501",
     "B008",
-    "C901",
 ]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 [tool.ruff.format]
 quote-style = "double"
@@ -92,6 +95,7 @@ source = ["src"]
 omit = ["*/tests/*"]
 
 [tool.coverage.report]
+fail_under = 80
 exclude_lines = [
     "pragma: no cover",
     "if __name__ == .__main__.:",
