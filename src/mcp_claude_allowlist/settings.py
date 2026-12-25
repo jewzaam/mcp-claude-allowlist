@@ -17,15 +17,19 @@ def _read_allow_list(path: Path) -> list[str]:
         logger.debug("Settings file not found: %s", path)
         return []
     try:
-        data = json.loads(path.read_text())
-        allow = data.get("permissions", {}).get("allow", [])
-        if not isinstance(allow, list):
-            logger.warning("permissions.allow is not a list in %s", path)
-            return []
-        return [str(item) for item in allow]
-    except (json.JSONDecodeError, OSError) as e:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as e:  # JSONDecodeError and UnicodeDecodeError are ValueErrors
         logger.error("Failed to read %s: %s", path, e)
         return []
+    permissions = data.get("permissions", {}) if isinstance(data, dict) else None
+    if not isinstance(permissions, dict):
+        logger.warning("Settings file has no permissions object in %s", path)
+        return []
+    allow = permissions.get("allow", [])
+    if not isinstance(allow, list):
+        logger.warning("permissions.allow is not a list in %s", path)
+        return []
+    return [str(item) for item in allow]
 
 
 def get_global_allowlist() -> list[str]:
